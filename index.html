@@ -117,7 +117,7 @@ function drawMotif(ctx,name,x,y,size,rot){
 const SIZES=['S','M','L','XL','XXL'],SIZEW=[.15,.28,.3,.18,.09];
 const COLORS=[['White','#f5f3ee'],['Black','#1f1f22'],['Heather','#a9a9a6'],['Navy','#26355a'],['Red','#b3312c'],['Forest','#2f5d3a'],['Mustard','#d6a530'],['Pink','#e79bb4'],['Sand','#d9c7a3'],['Royal','#2f5bb7']];
 const FONTS=['Georgia, serif','"Courier New", monospace','Impact, Haettenschweiler, "sans-serif-condensed", "Arial Narrow", sans-serif','"Trebuchet MS", sans-serif','Palatino, "Book Antiqua", serif','"Lucida Console", Monaco, monospace'];
-const LAYOUTS=6;
+const LAYOUTS=7;
 const GENRES=[['punk',0],['metal',265],['synth',300],['folk',35],['hip hop',45],['surf',190],['emo',330],['country',20],['doom',280],['ska',140],['shoegaze',220],['grunge',90]];
 const ADJ=['Rusty','Velvet','Static','Hollow','Neon','Feral','Paper','Glass','Electric','Broken','Silent','Golden','Crooked','Lunar','Dusty','Wicked','Plastic','Burning','Frozen','Savage','Cosmic','Gentle','Rotten','Haunted','Chrome','Sleepy'];
 const NOUN=['Lanterns','Coyotes','Saints','Mirrors','Tractors','Vultures','Comets','Ghosts','Rattlers','Pilots','Cactus','Engines','Orphans','Sirens','Magnets','Hornets','Drifters','Satellites','Gravediggers','Pancakes','Mesas','Jackals','Canyons','Lizards','Toasters','Mechanics'];
@@ -196,6 +196,56 @@ function sprite(seed,hue){
  for(let y=0;y<n;y++)for(let i=0;i<n;i++)if(g[y][i]){x.fillStyle=cols[g[y][i]];x.fillRect(i+1,y+1,1,1)}
  spriteCache[k]=c;return c;
 }
+/* hand drawn pixel art library: a main, b second, c accent, k black, w white, y gold, g leaf green */
+const ART={
+ horse:{rows:['............aa..','...........aaaa.','..........baakaa','.........bbaaaaa','........bbaaa.aa','.......bbaaa....','..b...aaaaa.....','.bbbaaaaaaaaa...','bb..aaaaaaaaaa..','....aaaaaaaaaa..','.....aaaaaaaaa..','.....aa.....aa..','....a.a.....a.a.','...a..a....a...a','...c..c....c...c'],
+  pal:[['#8a5a32','#2e1d10','#2a2a2a'],['#2b2b2b','#111111','#555555'],['#f2efe6','#9c9890','#555555'],['#c9a46a','#f3e7c9','#4a3520']]},
+ pony:{rows:['............aa..','...........aaaa.','..........baakaa','.........bbaaaaa','........bbaaa.aa','.......bbaaa....','.bb...aaaaa.....','bbbbaaaaaaaaa...','bbb.aaaawaaaa...','b...aaaaaaaaa...','....aaaaaaaaa...','....aa.....aa...','....cc.....cc...'],
+  pal:[['#ff9ccf','#7b4fc9','#5b3a8a'],['#9be3ff','#ff6fb5','#3b6a8a'],['#ffe27a','#ff7b00','#8a6a1f'],['#b8f5b0','#2d7dd2','#2f6a3a']]},
+ unicorn:{rows:['..............y.','.............y..','............aa..','...........aaaa.','..........baakaa','.........bbaaaaa','........bbaaa.aa','.......bbaaa....','..b...aaaaa.....','.bbbaaaaaaaaa...','bb..aaaaaaaaaa..','....aaaaaaaaaa..','.....aaaaaaaaa..','.....aa.....aa..','....a.a.....a.a.','...a..a....a...a','...y..y....y...y'],
+  pal:[['#fbf7ff','#ff6fb5','#ffd23f'],['#fff4e6','#8a6cff','#ffd23f'],['#f3fbff','#3cc8e8','#ffd23f']]},
+ dragon:{rows:['..b.........b...','..bb.......bb...','..bbb.....bbb...','..bbbb...bbbb...','...bbbb.bbbb.aa.','....bbbbbbb.akaa','.....bbbbb.aaaac','...aaaaaaaaaa.cc','..aaaaaaaaaaa..c','.aaa.aaaaaaa....','aa...aaaaaa.....','a....a.a.a.a....','a...ww.w.w.ww...','.a..............','..aa............'],
+  pal:[['#3fa34d','#1f6b2c','#ff7b00'],['#c62f2f','#7a1414','#ffd23f'],['#7b4fc9','#43267e','#ff7b00'],['#2d7dd2','#1a4a85','#ffd23f'],['#3b3b40','#1d1d20','#ff4d2e']]},
+ griffin:{rows:['.....bbb........','....bbbbb.......','...bbbbbbb..ww..','..bbbbbbbb.wwwky','.bbbbbbbb.wwwwyy','.......bbwwww...','......aaawww....','..a..aaaaaaaa...','.a..aaaaaaaaaa..','.a.aaaaaaaaaaa..','..aaaaaaaaaaa...','...a.a....a.a...','...a.a....a.a...','..yy.yy..yy.yy..'],
+  pal:[['#c99a52','#7a4e24'],['#d8c08a','#5b3a1e'],['#9a9aa6','#3d3d55']]},
+ car:{rows:['.....aaaaaa.....','...aabbbbbbaa...','..aabbbbabbbaa..','aaaaaaaaaaaaaaaa','caaaaaaaaaaaaaay','aaaaaaaaaaaaaaaa','.aakkkaaaaakkkaa','..kwwwk...kwwwk.','...kkk.....kkk..'],
+  pal:[['#d62828','#bfe7ff','#ffd23f'],['#ffd23f','#bfe7ff','#d62828'],['#2d7dd2','#bfe7ff','#ffd23f'],['#1f8a4c','#bfe7ff','#ffd23f'],['#ff7b00','#bfe7ff','#d62828'],['#202024','#bfe7ff','#d62828']]},
+ wolf:{rows:['.........a......','........aak.....','.......aaaa.....','......aaakaa....','.....aaaaa.aa...','....aaaaa.......','...aaaaa........','..aaaaaaaa......','.aaaaaaaaaaa....','aaaaabbbaaaaa...','a.aaabbbaaaaa...','..aa.aa..aa.aa..','..a..a....a..a..'],
+  pal:[['#8d939b','#c9ced4'],['#5a5f6b','#9aa0ad'],['#7a6a58','#c4b29a']]},
+ eagle:{rows:['.......ww.......','......wkwy......','b.....wwwy.....b','bb.....aa.....bb','bbb..aaaaaa..bbb','bbbbaaaaaaaabbbb','.bbbbaaaaaabbbb.','..bbbbaaaabbbb..','....b.aaaa.b....','.......aa.......','......y..y......'],
+  pal:[['#6b4423','#3d2612'],['#8a6a3a','#4a3518']]},
+ castle:{rows:['.......c........','.......cc.......','a.a.a..a...a.a.a','aaaaa.aaa..aaaaa','aaaaa.aaa..aaaaa','aakaa.aka..aakaa','aaaaabbbbb.aaaaa','aaaaaaaaaaaaaaaa','aaakaaakkaaakaaa','aaaaaaakkaaaaaaa','bbbbbbbkkbbbbbbb'],
+  pal:[['#9a9a9f','#6b6b70','#d62828'],['#b8a98a','#8a7b5c','#2d7dd2']]},
+ sword:{rows:['..............ww','.............www','............www.','...........www..','..........www...','.........www....','..y.....www.....','...y...www......','....y.www.......','.....yyw........','.....byy........','....bb..y.......','...bb....y......','..cc............'],
+  pal:[['#8a5a32','#d62828','#d62828'],['#3b3b40','#2d7dd2','#2d7dd2']]},
+ mushroom:{rows:['.....aaaaaa.....','...aawwaaaaaa...','..aawwwaaawwaa..','.aaaaaaaaawwwaa.','.aawwaaaaaaaaaa.','aaawwaaaawwaaaaa','aaaaaaaaawwaaaaa','.....wwwwww.....','.....wwkwkw.....','.....wwwwww.....','....wwwwwwww....'],
+  pal:[['#d62828'],['#7b4fc9'],['#2d7dd2']]},
+ crystal:{rows:['.......w........','......wab.......','.....waabb......','....waaabbb.....','...waaaabbbb....','..waaaaabbbbb...','..aaaaaabbbbb...','...aaaaabbbb....','....aaaabbb.....','.....aaabb......','......aab.......','.......a........'],
+  pal:[['#3cc8e8','#1f7fa6'],['#e04fd1','#8a2a80'],['#7cf08a','#2f9a4a']]},
+ rose:{rows:['..aaaaaa....','.aaabbaaa...','aabbaabbaa..','aabaaaabaa..','.aaabbaaa...','..aaaaaa....','.....g......','..gg.g......','...ggg.gg...','.....ggg....','.....g......'],
+  pal:[['#d62828','#8a1414'],['#ff6fb5','#b83d7a'],['#ffd23f','#c99a1f']]},
+ moon:{rows:['....yyyyy...','..yyyyy.....','.yyyy.......','yyyy........','yyyk........','yyyy........','yyyy........','.yyyy.......','..yyyyy.....','....yyyyy...'],pal:[[]]},
+ skull:{rows:['....wwwwww....','..wwwwwwwwww..','.wwwwwwwwwwww.','.wwkkwwwwkkww.','.wkkkkwwkkkkw.','.wwkkwwwwkkww.','.wwwwwkkwwwww.','..wwwwwwwwww..','...wkwkwkwkw..','...wwwwwwwww..'],pal:[[]]}
+};
+const ALLART=Object.keys(ART);
+const THEMES={metal:['dragon','griffin','skull','sword','castle','wolf'],doom:['skull','dragon','moon','crystal','castle'],punk:['skull','car','rose','critter'],synth:['car','crystal','moon','unicorn'],folk:['horse','eagle','mushroom','moon','rose'],country:['horse','eagle','car','rose','pony'],surf:['car','moon','critter','crystal'],emo:['rose','moon','skull','unicorn'],ska:['car','critter','mushroom','pony'],shoegaze:['moon','crystal','unicorn','rose'],grunge:['skull','wolf','mushroom','critter'],'hip hop':['car','crystal','griffin','eagle']};
+const FIXC={k:'#141414',w:'#f7f3ea',y:'#ffd23f',g:'#2f8f3a'};
+function artSprite(name,v){
+ const k='art_'+name+'_'+v;if(spriteCache[k])return spriteCache[k];
+ const A=ART[name],W=Math.max(...A.rows.map(r=>r.length)),H=A.rows.length,p=A.pal[v%A.pal.length];
+ const col={...FIXC,a:p[0],b:p[1]||p[0],c:p[2]||p[1]||p[0]};
+ const c=document.createElement('canvas');c.width=W+2;c.height=H+2;const x=c.getContext('2d');
+ x.fillStyle='#141414';
+ A.rows.forEach((r,y)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.')x.fillRect(i,y,3,3)});
+ A.rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=col[ch];x.fillRect(i+1,y+1,1,1)}}});
+ spriteCache[k]=c;return c;
+}
+function artPick(d,k){
+ const b=S.bands[d.band],r=rng(d.seed*101+k*7+3),pool=r()<.18?ALLART:(THEMES[b.genre]||ALLART);
+ return{name:pool[Math.floor(r()*pool.length)],v:Math.floor(r()*1e6)};
+}
+function shirtSprite(d,k){const p=artPick(d,k);return p.name==='critter'?sprite(d.seed+k,S.bands[d.band].hue):artSprite(p.name,p.v)}
+function artNames(d){return[...new Set([0,1,2].map(k=>artPick(d,k).name))].join(', ')}
 function shirtPath(ctx,x,y,w,h){
  ctx.beginPath();
  ctx.moveTo(x+.33*w,y);
@@ -221,27 +271,33 @@ function drawShirt(cv,d){
  const ink=isDark(d.color)?'#f4efe4':'#232220';
  const ax=sx+sw*.27,aw=sw*.46,ay=sy+sh*.2,ah=sh*.55,cx=ax+aw/2;
  ctx.imageSmoothingEnabled=false;
- const s1=sprite(d.seed,b.hue),s2=sprite(d.seed+1,b.hue),s3=sprite(d.seed+2,b.hue);
+ const s1=shirtSprite(d,0),s2=shirtSprite(d,1),s3=shirtSprite(d,2);
+ const put=(sp,x,y,z,flip)=>{const r=sp.width/sp.height,w=r>=1?z:z*r,h=r>=1?z/r:z;ctx.save();ctx.translate(x+z/2,y+z/2);if(flip)ctx.scale(-1,1);ctx.drawImage(sp,-w/2,-h/2,w,h);ctx.restore()};
  const font=FONTS[d.font],name=b.name.toUpperCase();
  ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
  const txt=(t,y,size,col)=>{ctx.fillStyle=col||ink;fitText(ctx,t,font,aw,size);ctx.fillText(t,cx,y)};
  const L=d.layout%LAYOUTS,u=aw;
- if(L===0){txt(name,ay+ah*.08,u*.16);const z=u*.72;ctx.drawImage(s1,cx-z/2,ay+ah*.2,z,z)}
- else if(L===1){const z=u*.46;ctx.drawImage(s1,cx-z-2,ay+ah*.08,z,z);ctx.drawImage(s2,cx+2,ay+ah*.08,z,z);txt(name,ay+ah*.62,u*.15);ctx.globalAlpha=.7;txt(b.genre.toUpperCase(),ay+ah*.78,u*.08);ctx.globalAlpha=1}
- else if(L===2){txt(name,ay+ah*.08,u*.15);const z=u*.56,z2=u*.26;ctx.drawImage(s1,cx-z/2,ay+ah*.22,z,z);ctx.drawImage(s2,ax-2,ay+ah*.5,z2,z2);ctx.drawImage(s3,ax+aw-z2+2,ay+ah*.5,z2,z2)}
- else if(L===3){const z=u*.36;ctx.drawImage(s1,ax,ay,z,z);ctx.drawImage(s2,cx-z/2,ay+z*.75,z,z);ctx.drawImage(s3,ax+aw-z,ay+z*1.5,z,z);txt(name,ay+ah*.92,u*.14)}
+ if(L===0){txt(name,ay+ah*.08,u*.16);const z=u*.72;put(s1,cx-z/2,ay+ah*.2,z,z)}
+ else if(L===1){const z=u*.46;put(s1,cx-z-2,ay+ah*.08,z,z);put(s2,cx+2,ay+ah*.08,z,z);txt(name,ay+ah*.62,u*.15);ctx.globalAlpha=.7;txt(b.genre.toUpperCase(),ay+ah*.78,u*.08);ctx.globalAlpha=1}
+ else if(L===2){txt(name,ay+ah*.08,u*.15);const z=u*.56,z2=u*.26;put(s1,cx-z/2,ay+ah*.22,z,z);put(s2,ax-2,ay+ah*.5,z2,z2);put(s3,ax+aw-z2+2,ay+ah*.5,z2,z2)}
+ else if(L===3){const z=u*.36;put(s1,ax,ay,z,z);put(s2,cx-z/2,ay+z*.75,z,z);put(s3,ax+aw-z,ay+z*1.5,z,z);txt(name,ay+ah*.92,u*.14)}
  else if(L===4){
   ctx.imageSmoothingEnabled=true;drawMotif(ctx,'heart',cx,ay+ah*.42,u*1.05);ctx.imageSmoothingEnabled=false;
-  const z=u*.36;ctx.drawImage(s1,cx-z*.62,ay+ah*.26,z,z);
+  const z=u*.36;put(s1,cx-z*.62,ay+ah*.26,z,z);
   const by=ay+ah*.9;ctx.fillStyle='#fffdf2';ctx.strokeStyle='#141414';ctx.lineWidth=Math.max(1,W/180);
   ctx.beginPath();ctx.moveTo(ax-u*.08,by-u*.08);ctx.lineTo(ax+aw+u*.08,by-u*.08);ctx.lineTo(ax+aw,by);ctx.lineTo(ax+aw+u*.08,by+u*.08);ctx.lineTo(ax-u*.08,by+u*.08);ctx.lineTo(ax,by);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.fillStyle='#141414';fitText(ctx,name,font,aw*.92,u*.1);ctx.fillText(name,cx,by+1);
+ }
+ else if(L===6){
+  txt(name,ay+ah*.06,u*.15);const z=u*.42;
+  put(s1,ax-u*.08,ay+ah*.18,z);put(s1,ax+aw-z+u*.08,ay+ah*.18,z);put(s1,cx-z/2,ay+ah*.38,z*1.1);put(s1,ax+u*.02,ay+ah*.56,z*.9);put(s1,ax+aw-z*.9-u*.02,ay+ah*.56,z*.9);
+  ctx.globalAlpha=.75;txt(b.genre.toUpperCase(),ay+ah*.96,u*.08);ctx.globalAlpha=1;
  }
  else{
   txt(name,ay+ah*.06,u*.15);ctx.imageSmoothingEnabled=true;
   drawMotif(ctx,'bolt',ax+u*.06,ay+ah*.45,u*.34,-.2);drawMotif(ctx,'bolt',ax+aw-u*.06,ay+ah*.45,u*.34,.2);
   for(let i=0;i<5;i++)drawMotif(ctx,'flame',ax+aw*(i/4),ay+ah*.92,u*.22);
-  ctx.imageSmoothingEnabled=false;const z=u*.5;ctx.drawImage(s1,cx-z/2,ay+ah*.2,z,z);
+  ctx.imageSmoothingEnabled=false;const z=u*.5;put(s1,cx-z/2,ay+ah*.2,z,z);
  }
  ctx.imageSmoothingEnabled=true;
  if(d.tier>=1){const lw=Math.max(1,W/170),fx=ax-u*.1,fy=ay-u*.12,fw=aw+u*.2,fh=ah+u*.26;
@@ -420,7 +476,7 @@ function vStudio(){
  <button class="btn alt sm grow" onclick="studio.layout=(studio.layout+1)%LAYOUTS;render()">Layout</button>
  <button class="btn alt sm grow" onclick="studio.font=(studio.font+1)%FONTS.length;render()">Lettering</button>
  <button class="btn alt sm grow" onclick="studio.seed=ri(1,1e9);studio.layout=ri(0,LAYOUTS-1);studio.font=ri(0,FONTS.length-1);studio.color=pick(COLORS)[1];render()">Shuffle all</button></div>
- <div class="row" style="margin-top:12px"><div class="grow mut">Appeal ${appealOf(studio.seed).toFixed(2)}, screen fee ${money(SCREEN_FEE)}</div>
+ <div class="row" style="margin-top:12px"><div class="grow mut">Art: ${artNames(d)}<br>Appeal ${appealOf(studio.seed).toFixed(2)}, screen fee ${money(SCREEN_FEE)}</div>
  <button class="btn acc" ${S.money>=SCREEN_FEE?'':'disabled'} onclick="addDesign()">Burn the screen</button></div></div>`;
  h+=`<h2>Catalog</h2>`;
  if(!S.designs.length)h+='<div class="card mut">Designs you burn show up here.</div>';
